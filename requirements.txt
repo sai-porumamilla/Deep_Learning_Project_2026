@@ -4,3 +4,4 @@ pyarrow
 huggingface_hub
 torch
 kornia
+torchvision
