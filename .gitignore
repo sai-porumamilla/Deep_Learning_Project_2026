@@ -14,3 +14,4 @@ __pycache__/
 # tooling
 .boost/
 .DS_Store
+runs/
