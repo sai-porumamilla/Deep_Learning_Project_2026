@@ -298,21 +298,21 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 - [x] **A1. Get FFHQ.** Download, resize to 256×256, split into train / val / test.
   *Done when:* folders and split files are available to both.
-- [ ] **A2. Dataloader.** `PortraitDataset` (load RGB, random flip, convert to Lab, normalize) and `lab_to_rgb()`.
+- [x] **A2. Dataloader.** `PortraitDataset` (load RGB, random flip, convert to Lab, normalize) and `lab_to_rgb()`.
   *Done when:* B can iterate batches, and an RGB → Lab → RGB round-trip looks identical to the original.
 
 **Phase 2: Making the data look old**
 
-- [ ] **A3. Film grayscale.** `film_gray(rgb, mode)` with `blue` and `ortho` modes. Input L uses this; target ab uses true Lab.
+- [x] **A3. Film grayscale.** `film_gray(rgb, mode)` with `blue` and `ortho` modes. Input L uses this; target ab uses true Lab.
   *Done when:* lips and cheeks look noticeably darker than with standard grayscale, as in real daguerreotypes.
-- [ ] **A4. Degradation.** `degrade(img)` with random blur, noise, JPEG, contrast reduction, fading, vignetting, scratches, and dust.
+- [x] **A4. Degradation.** `degrade(img)` with random blur, noise, JPEG, contrast reduction, fading, vignetting, scratches, and dust.
   *Done when:* a grid of 16 degraded FFHQ faces next to 16 real daguerreotypes looks similar at a glance.
 - [ ] **A5. Real test set.** 150–200 portraits from the Library of Congress and Smithsonian. Crop, convert to grayscale, normalize contrast, remove hand-colored plates, record year and process.
   *Done when:* a cleaned folder and a metadata CSV exist.
 
 **Phase 3: Evaluation tools**
 
-- [ ] **A6. Evaluation script.** `eval.py --ckpt X` computes FID, CF, ΔCF, PSNR on the validation set and writes a CSV.
+- [x] **A6. Evaluation script.** `eval.py --ckpt X` computes FID, CF, ΔCF, PSNR on the validation set and writes a CSV.
   *Done when:* it produces sensible numbers for B's baseline checkpoint.
 - [ ] **A7. Inference script.** `infer.py` for full-resolution colorization (see [Inference](#inference)).
   *Done when:* a large daguerreotype scan comes out sharp and colored.
@@ -336,7 +336,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 **Phase 2: Training on old-looking data**
 
-- [ ] **B4. Baseline runs.** Train `baseline_blur` (replicates the Smithsonian pix2pix project) and `baseline_degraded` (with A3 + A4).
+- [x] **B4. Baseline runs.** Train `baseline_blur` (replicates the Smithsonian pix2pix project) and `baseline_degraded` (with A3 + A4).
   *Done when:* both checkpoints and sample outputs are saved.
 
 **Phase 3: Model upgrades** (one at a time; each is a new experiment and ablation row)
