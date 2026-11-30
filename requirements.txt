@@ -6,3 +6,4 @@ torch
 kornia
 torchvision
 torchmetrics[image]
+opencv-python-headless

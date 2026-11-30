@@ -1,0 +1,27 @@
+# A5 rejects: candidate idx numbers (datasets/real/candidates.csv) to drop. # starts a comment.
+# Draft by Claude from the contact sheets (uncertain ones checked larger in contact/uncertain_*.jpg).
+
+# face unreadable: blank, destroyed, washed out, or damage over the face
+6 10 31 35 55 61 85 100 101 102 106 123 135 155 159 164 193
+2 72 143 149 172 225 236 278
+# visible hand coloring
+146 163 259 287
+# face tiny: open case, stereo pair, small mount, photo of a photo
+134 160 162 174 180 185 222 229
+# group
+264
+# full-length, face too small to crop
+65 67 90 128 130 188 218 221 231 260 269
+# duplicates of another candidate (kept: 204, 244, 262, 30)
+205 245 263 29
+# post-mortem (lying down, face sideways)
+282
+# dropped in user review
+167
+
+# looked at and kept (hard but usable): 30 40 115 129 141 161 166 170 177 262 277 283
+# 170: check the crop zooms in on the girl (small in a wide oval mount)
+# crop too small after face detection (87px, upscaled 3x)
+268
+# dropped after cropping: damage covers the face
+171
