@@ -1,0 +1,11 @@
+id,source,src,note
+ffhq_00060,ffhq_test,00060.png,"older Black man, dark background"
+ffhq_00257,ffhq_test,00257.png,"older white woman, white hair"
+ffhq_00507,ffhq_test,00507.png,"East Asian man, smiling"
+ffhq_01310,ffhq_test,01310.png,woman in white hijab
+ffhq_01177,ffhq_test,01177.png,"Black girl, colorful clothes"
+dag_147,loc_daguerreotype,147.png,"young Black man, clean plate"
+dag_170,loc_daguerreotype,170.png,"young girl, light plate"
+dag_194,loc_daguerreotype,194.png,"older woman, lace bonnet"
+dag_141,loc_daguerreotype,141.png,"man with glasses, heavy damage over face"
+dag_283,loc_daguerreotype,283.png,"woman of color, headwrap"

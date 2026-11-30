@@ -275,7 +275,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 - The dataset returns a dict: `{"L": Tensor[1, 256, 256], "ab": Tensor[2, 256, 256]}`
 - Scaling: `L = L / 50 - 1`, `ab = ab / 110` (both in [-1, 1])
 - Shared helper: `lab_to_rgb(L, ab)` converts model output back to an RGB image.
-- **Fixed sample set:** 10 images (5 degraded FFHQ faces, 5 real daguerreotypes). Every experiment saves its outputs on these to `samples/<experiment_name>/`.
+- **Fixed sample set:** 10 images (5 degraded FFHQ faces, 5 real daguerreotypes) in `samples/fixed/`. Every experiment saves its outputs on these to `samples/<experiment_name>/` with `python -m data.fixed_set run --ckpt <G_final.pt>`.
 - **Experiment log:** `experiments.csv` with experiment name, config, date, metrics, and notes.
 
 ---
@@ -289,7 +289,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 - [x] Create repo with the structure above
 - [x] Agree on the [data contract](#data-contract)
-- [ ] Choose the fixed sample set
+- [x] Choose the fixed sample set (`samples/fixed/`, `data/fixed_set.py`)
 - [x] Create the shared experiment log (`experiments.csv`)
 
 ### Person A: Data, film simulation, evaluation
