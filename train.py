@@ -1,7 +1,14 @@
-"""B3: train the Pix2Pix colorization baseline.
+"""B3: train the Pix2Pix colorization baseline (+ the B5-B9 upgrades, all off by default).
 
 Objective (Pix2Pix):  G* = arg min_G max_D  L_cGAN(G, D) + lambda * L1(G)
     Adam lr 2e-4, betas (0.5, 0.999), lambda = 100, D loss halved.
+
+Upgrades (README Phase 3), each a flag so every ablation row is one command:
+    B5 --generator resnet     pretrained ResNet-34 encoder U-Net
+    B6 --l1-warmup-epochs N   G alone with L1 for the first N epochs (saves G_warmup.pt)
+    B7 --lambda-perc W        + W * VGG perceptual loss
+    B8 --fusion               global fusion layer at the bottleneck
+    B9 --lambda-cf W          + W * colorfulness loss
 
 Everything for one experiment goes to <out>/<name>/:
     last.pt      full checkpoint (G, D, optimizers, step), overwritten as training goes
@@ -35,9 +42,11 @@ from torchvision.utils import save_image
 
 from data.dataset import PortraitDataset, lab_to_rgb
 from data.degrade import blur_only, degrade
+from losses.colorfulness import colorfulness_loss
 from losses.gan import gan_loss
+from losses.perceptual import PerceptualLoss
 from models.discriminator import PatchDiscriminator
-from models.generator import UNetGenerator, init_weights
+from models.generator import build_generator, init_weights
 
 
 def get_args():
@@ -52,7 +61,11 @@ def get_args():
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--lambda-l1", type=float, default=100.0)
+    p.add_argument("--generator", default="unet", choices=["unet", "resnet"], help="B5: resnet = pretrained ResNet-34 encoder")
+    p.add_argument("--fusion", action="store_true", help="B8: global fusion layer at the bottleneck (resnet only)")
     p.add_argument("--l1-warmup-epochs", type=int, default=0, help="B6: train G with L1 only for this many epochs")
+    p.add_argument("--lambda-perc", type=float, default=0.0, help="B7: VGG perceptual loss weight (0 = off)")
+    p.add_argument("--lambda-cf", type=float, default=0.0, help="B9: colorfulness loss weight (0 = off)")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--limit", type=int, default=0, help="use only the first N training images (quick tests)")
     p.add_argument("--n-samples", type=int, default=8)
@@ -124,9 +137,10 @@ def main():
     )
     sample_L, sample_ab = (t.to(device) for t in fixed_batch(args))
 
-    G, D = UNetGenerator().to(device), PatchDiscriminator().to(device)
-    G.apply(init_weights)
+    assert not args.fusion or args.generator == "resnet", "--fusion needs --generator resnet"
+    G, D = build_generator(vars(args)).to(device), PatchDiscriminator().to(device)
     D.apply(init_weights)
+    perceptual = PerceptualLoss().to(device) if args.lambda_perc else None
     opt_G = torch.optim.Adam(G.parameters(), lr=args.lr, betas=(0.5, 0.999))
     opt_D = torch.optim.Adam(D.parameters(), lr=args.lr, betas=(0.5, 0.999))
 
@@ -150,7 +164,7 @@ def main():
     log_file = open(log_path, "w" if new_log else "a", newline="")
     log = csv.writer(log_file)
     if new_log:
-        log.writerow(["step", "epoch", "loss_D", "loss_G_gan", "loss_G_l1", "sec_per_step"])
+        log.writerow(["step", "epoch", "loss_D", "loss_G_gan", "loss_G_l1", "sec_per_step", "loss_G_perc", "loss_G_cf"])
 
     print(f"device {device} | {len(train_ds)} train images | {len(loader)} steps/epoch | -> {run}")
     G.train()
@@ -172,8 +186,16 @@ def main():
 
             # --- generator: fool D + stay close to the true colors ---
             loss_l1 = F.l1_loss(fake, ab)
-            loss_gan = gan_loss(D(L, fake), True) if use_gan else torch.zeros((), device=device)
-            loss_G = loss_gan + args.lambda_l1 * loss_l1
+            zero = torch.zeros((), device=device)
+            loss_gan = gan_loss(D(L, fake), True) if use_gan else zero
+            loss_perc = loss_cf = zero  # B7/B9 terms join with the GAN, after the L1 warm-up
+            if use_gan and (args.lambda_perc or args.lambda_cf):
+                fake_rgb = lab_to_rgb(L, fake)
+                if args.lambda_perc:
+                    loss_perc = perceptual(fake_rgb, lab_to_rgb(L, ab))
+                if args.lambda_cf:
+                    loss_cf = colorfulness_loss(fake_rgb)
+            loss_G = loss_gan + args.lambda_l1 * loss_l1 + args.lambda_perc * loss_perc + args.lambda_cf * loss_cf
             opt_G.zero_grad(set_to_none=True)
             loss_G.backward()
             opt_G.step()
@@ -182,16 +204,20 @@ def main():
             if step % args.log_every == 0:
                 dt = (time.time() - t0) / args.log_every
                 t0 = time.time()
-                row = [step, epoch, loss_D.item(), loss_gan.item(), loss_l1.item(), round(dt, 3)]
+                row = [step, epoch, loss_D.item(), loss_gan.item(), loss_l1.item(), round(dt, 3),
+                       loss_perc.item(), loss_cf.item()]
                 log.writerow(row)
                 log_file.flush()
-                print(f"ep {epoch} step {step} | D {row[2]:.3f} | G_gan {row[3]:.3f} | L1 {row[4]:.4f} | {dt:.2f}s/step")
+                print(f"ep {epoch} step {step} | D {row[2]:.3f} | G_gan {row[3]:.3f} | L1 {row[4]:.4f} | "
+                      f"perc {row[6]:.3f} | cf {row[7]:.3f} | {dt:.2f}s/step")
             if step % args.sample_every == 0:
                 save_samples(G, sample_L, sample_ab, run / "samples" / f"step_{step:06d}.png")
             if step % args.save_every == 0:
                 checkpoint(epoch)  # a mid-epoch resume restarts this epoch
 
         checkpoint(epoch + 1)
+        if epoch + 1 == args.l1_warmup_epochs:  # README: restart from here if the GAN phase goes unstable
+            torch.save(G.state_dict(), run / "G_warmup.pt")
         save_samples(G, sample_L, sample_ab, run / "samples" / f"epoch_{epoch + 1:03d}.png")
         print(f"epoch {epoch + 1}/{args.epochs} done")
 
