@@ -307,7 +307,7 @@ Agreed interface between data and model code. **Do not change without telling ea
   *Done when:* lips and cheeks look noticeably darker than with standard grayscale, as in real daguerreotypes.
 - [x] **A4. Degradation.** `degrade(img)` with random blur, noise, JPEG, contrast reduction, fading, vignetting, scratches, and dust.
   *Done when:* a grid of 16 degraded FFHQ faces next to 16 real daguerreotypes looks similar at a glance.
-- [ ] **A5. Real test set.** 150–200 portraits from the Library of Congress and Smithsonian. Crop, convert to grayscale, normalize contrast, remove hand-colored plates, record year and process.
+- [x] **A5. Real test set.** 150–200 portraits from the Library of Congress and Smithsonian. Crop, convert to grayscale, normalize contrast, remove hand-colored plates, record year and process.
   *Done when:* a cleaned folder and a metadata CSV exist.
 
 **Phase 3: Evaluation tools**
@@ -329,9 +329,9 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 **Phase 1: Baseline model**
 
-- [ ] **B1. Generator v0.** Standard Pix2Pix U-Net (8 down / 8 up, skips, dropout in first 3 decoder blocks, 1 → 2 channels, tanh).
-- [ ] **B2. Discriminator.** 70×70 PatchGAN, 3-channel input, 30×30 output.
-- [ ] **B3. Training loop.** Adam (2e-4, betas 0.5/0.999), λ_L1 = 100, halved D loss, loss logging, sample grids, checkpoint resume.
+- [X] **B1. Generator v0.** Standard Pix2Pix U-Net (8 down / 8 up, skips, dropout in first 3 decoder blocks, 1 → 2 channels, tanh).
+- [X] **B2. Discriminator.** 70×70 PatchGAN, 3-channel input, 30×30 output.
+- [X] **B3. Training loop.** Adam (2e-4, betas 0.5/0.999), λ_L1 = 100, halved D loss, loss logging, sample grids, checkpoint resume.
   *Done when:* trains on A2's clean data and produces colored faces.
 
 **Phase 2: Training on old-looking data**
