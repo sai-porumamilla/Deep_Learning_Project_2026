@@ -316,7 +316,7 @@ Agreed interface between data and model code. **Do not change without telling ea
   *Done when:* it produces sensible numbers for B's baseline checkpoint.
 - [x] **A7. Inference script.** `infer.py` for full-resolution colorization (see [Inference](#inference)).
   *Done when:* a large daguerreotype scan comes out sharp and colored.
-- [ ] **A8. External comparisons.** Run DDColor or DeOldify on the real test set.
+- [x] **A8. External comparisons.** Run DDColor or DeOldify on the real test set.
   *Done when:* outputs are saved alongside ours.
 
 **Phase 4: Results**

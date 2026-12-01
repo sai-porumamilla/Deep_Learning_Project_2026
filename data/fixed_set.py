@@ -82,9 +82,21 @@ def run(predict, name, out_root="samples", device="cpu"):
     rgb_out = lab_to_rgb(L, predict(L).clamp(-1, 1)).cpu()
     out = Path(out_root) / name
     out.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for i, x, y, t in zip(ids, rgb_in, rgb_out, truth):
+    for i, y in zip(ids, rgb_out):
         to_png(y).save(out / f"{i}.png")
+    grid(name, out_root)
+
+
+def grid(name, out_root="samples"):
+    """samples/<name>/<id>.png (from run() or an external model) -> samples/<name>/grid.png."""
+    ids, L, truth = load()
+    rgb_in = lab_to_rgb(L, torch.zeros_like(L).repeat(1, 2, 1, 1))
+    out = Path(out_root) / name
+    rows = []
+    for i, x, t in zip(ids, rgb_in, truth):
+        y = load_rgb(out / f"{i}.png")
+        if y.shape != x.shape:
+            y = torch.nn.functional.interpolate(y[None], size=x.shape[-2:], mode="area")[0]
         rows.append(torch.cat([x, y, t if t is not None else torch.ones_like(x)], dim=-1))  # input | output | truth
     to_png(torch.cat(rows, dim=-2)).save(out / "grid.png")
     print(f"{len(ids)} outputs -> {out}/ (grid.png: input | output | truth, blank = no truth)")
@@ -100,9 +112,14 @@ def main():
     r.add_argument("--ckpt", required=True, help="last.pt or G_final.pt from train.py")
     r.add_argument("--name", help="experiment name (default: from the checkpoint)")
     r.add_argument("--out", default="samples")
+    g = sub.add_parser("grid", help="build grid.png from outputs already in samples/<name>/ (external models)")
+    g.add_argument("--name", required=True)
+    g.add_argument("--out", default="samples")
     a = p.parse_args()
     if a.cmd == "build":
         return build(a.ffhq, a.real)
+    if a.cmd == "grid":
+        return grid(a.name, a.out)
     from eval import load_generator  # reuse eval's checkpoint loading
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
