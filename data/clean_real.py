@@ -44,6 +44,7 @@ def read_crops(path):
 def detector(root):
     model = root / "yunet.onnx"
     if not model.exists():
+        model.parent.mkdir(parents=True, exist_ok=True)  # fresh clones (Colab) have no datasets/
         model.write_bytes(urllib.request.urlopen(YUNET, timeout=60).read())
     return cv2.FaceDetectorYN.create(str(model), "", (320, 320), 0.5)
 
