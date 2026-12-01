@@ -314,7 +314,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 - [x] **A6. Evaluation script.** `eval.py --ckpt X` computes FID, CF, ΔCF, PSNR on the validation set and writes a CSV.
   *Done when:* it produces sensible numbers for B's baseline checkpoint.
-- [ ] **A7. Inference script.** `infer.py` for full-resolution colorization (see [Inference](#inference)).
+- [x] **A7. Inference script.** `infer.py` for full-resolution colorization (see [Inference](#inference)).
   *Done when:* a large daguerreotype scan comes out sharp and colored.
 - [ ] **A8. External comparisons.** Run DDColor or DeOldify on the real test set.
   *Done when:* outputs are saved alongside ours.
@@ -329,9 +329,9 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 **Phase 1: Baseline model**
 
-- [X] **B1. Generator v0.** Standard Pix2Pix U-Net (8 down / 8 up, skips, dropout in first 3 decoder blocks, 1 → 2 channels, tanh).
-- [X] **B2. Discriminator.** 70×70 PatchGAN, 3-channel input, 30×30 output.
-- [X] **B3. Training loop.** Adam (2e-4, betas 0.5/0.999), λ_L1 = 100, halved D loss, loss logging, sample grids, checkpoint resume.
+- [x] **B1. Generator v0.** Standard Pix2Pix U-Net (8 down / 8 up, skips, dropout in first 3 decoder blocks, 1 → 2 channels, tanh).
+- [x] **B2. Discriminator.** 70×70 PatchGAN, 3-channel input, 30×30 output.
+- [x] **B3. Training loop.** Adam (2e-4, betas 0.5/0.999), λ_L1 = 100, halved D loss, loss logging, sample grids, checkpoint resume.
   *Done when:* trains on A2's clean data and produces colored faces.
 
 **Phase 2: Training on old-looking data**
