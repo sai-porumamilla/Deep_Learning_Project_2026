@@ -9,6 +9,7 @@ Upgrades (README Phase 3), each a flag so every ablation row is one command:
     B7 --lambda-perc W        + W * VGG perceptual loss
     B8 --fusion               global fusion layer at the bottleneck
     B9 --lambda-cf W          + W * colorfulness loss
+    B10 --init G.pt           start G from a stage-1 run (colorful COCO, data/prepare_coco.py)
 
 Everything for one experiment goes to <out>/<name>/:
     last.pt      full checkpoint (G, D, optimizers, step), overwritten as training goes
@@ -73,6 +74,7 @@ def get_args():
     p.add_argument("--save-every", type=int, default=500, help="steps between checkpoints")
     p.add_argument("--log-every", type=int, default=50)
     p.add_argument("--fresh", action="store_true", help="ignore an existing last.pt and start over")
+    p.add_argument("--init", help="B10: start G from these weights (G_final.pt / last.pt), e.g. a COCO stage-1 run")
     return p.parse_args()
 
 
@@ -154,6 +156,10 @@ def main():
         opt_D.load_state_dict(ckpt["opt_D"])
         start_epoch, step = ckpt["epoch"], ckpt["step"]
         print(f"resumed from {ckpt_path}: epoch {start_epoch}, step {step}")
+    elif args.init:  # only on a fresh start; a resume already has its own (later) weights
+        state = torch.load(args.init, map_location=device)
+        G.load_state_dict(state.get("G", state))
+        print(f"G initialized from {args.init}")
 
     def checkpoint(epoch):
         save_checkpoint(ckpt_path, G=G.state_dict(), D=D.state_dict(), opt_G=opt_G.state_dict(),
