@@ -367,7 +367,7 @@ Until A2 is ready, B can develop with any folder of color photos and a temporary
 
 - [x] Introduction and conclusion
 - [x] Review each other's sections
-- [ ] Final presentation
+- [x] Final presentation
 
 ---
 
