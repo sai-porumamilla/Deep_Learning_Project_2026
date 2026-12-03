@@ -14,8 +14,8 @@ Metrics, following DDColor (Kang et al., 2023):
 
 | Metric | What it measures | Better |
 |---|---|---|
-| FID | Distance between Inception-v3 features (2,048-d) of the colorized set and the real color set | lower |
-| CF | Hasler–Süsstrunk colorfulness, averaged over images (real faces: 48.72) | close to real |
+| FID (Heusel et al., 2017) | Distance between Inception-v3 (Szegedy et al., 2016) features (2,048-d) of the colorized set and the real color set | lower |
+| CF | Hasler–Süsstrunk colorfulness (Hasler and Süsstrunk, 2003), averaged over images (real faces: 48.72) | close to real |
 | ΔCF | \|CF − CF_real\|: too dull or too saturated both count | lower |
 | PSNR | Pixel fidelity in RGB | higher; rewards safe, averaged colors |
 

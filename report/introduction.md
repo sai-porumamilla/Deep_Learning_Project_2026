@@ -12,14 +12,14 @@ Three problems set them apart:
 
 We colorize in CIELAB space with a conditional GAN in the style of Pix2Pix (Isola et al., 2017). The generator sees the lightness channel L and predicts the two chroma channels ab. The output keeps the original L, so the structure and detail of the plate are untouched and the model only supplies color.
 
-We cannot train on real pairs, so we manufacture them. Each modern color face from FFHQ is turned into a simulated antique plate: its grayscale is computed with blue-sensitive or orthochromatic film weights, then damaged with random blur, noise, fading, scratches and other effects. The model learns to recover the original colors from that input. We then start from a Pix2Pix baseline and add one upgrade at a time, each as its own experiment:
+We cannot train on real pairs, so we manufacture them. Each modern color face from FFHQ (Karras et al., 2019) is turned into a simulated antique plate: its grayscale is computed with blue-sensitive or orthochromatic film weights, then damaged with random blur, noise, fading, scratches and other effects. The model learns to recover the original colors from that input. We then start from a Pix2Pix baseline and add one upgrade at a time, each as its own experiment:
 
-1. an ImageNet-pretrained ResNet-34 encoder,
+1. an ImageNet-pretrained ResNet-34 encoder (He et al., 2016),
 2. an L1-only warm-up before adversarial training,
-3. a VGG perceptual loss,
+3. a VGG perceptual loss (Johnson et al., 2016),
 4. a global fusion layer at the bottleneck (Iizuka et al., 2016),
 5. a colorfulness loss (Kang et al., 2023),
-6. two-stage training on colorful COCO images before faces,
+6. two-stage training on colorful COCO images (Lin et al., 2014) before faces,
 7. longer training of the best configuration.
 
 Every model is scored on 1,000 held-out simulated plates with FID, colorfulness (CF and ΔCF) and PSNR, and run on 243 real daguerreotypes (1840–1864) from the Library of Congress, which we compare by eye and against DDColor, a recent state-of-the-art colorizer.
@@ -28,7 +28,7 @@ Every model is scored on 1,000 held-out simulated plates with FID, colorfulness 
 
 Learning-based colorization moved from regression to classification over quantized colors (Zhang et al., 2016) to adversarial image-to-image translation (Pix2Pix). Iizuka et al. (2016) added a global feature vector so that colors stay consistent across the image. Recent transformer models such as ColorFormer (Ji et al., 2022) and DDColor (Kang et al., 2023) produce vivid, photo-realistic color and add perceptual and colorfulness objectives to avoid the dull, brownish output of plain regression losses. All of them are trained on modern photographs.
 
-For old photographs, Wan et al. (2020) model photo damage to restore old prints, and Time-Travel Rephotography (Luo et al., 2021) simulates blue-sensitive and orthochromatic film to recover modern-looking portraits from antique ones. HistoryNet (Jin et al., 2021) trains on stills from historical films (MHMD) to get period clothing right. Closest to our setting, a 2021 Towards Data Science project trained Pix2Pix on Smithsonian portraits using only blur as augmentation. We reproduce it as our `baseline_blur` and extend it with film simulation, a damage model, and the architectural and loss upgrades above.
+For old photographs, Wan et al. (2020) model photo damage to restore old prints, and Time-Travel Rephotography (Luo et al., 2021) simulates blue-sensitive and orthochromatic film to recover modern-looking portraits from antique ones. HistoryNet (Jin et al., 2021) trains on stills from historical films (MHMD) to get period clothing right. Closest to our setting, a 2021 Towards Data Science project ("Creatives and AI collaborating", 2021) trained Pix2Pix on Smithsonian portraits using only blur as augmentation. We reproduce it as our `baseline_blur` and extend it with film simulation, a damage model, and the architectural and loss upgrades above.
 
 ## Contributions
 
