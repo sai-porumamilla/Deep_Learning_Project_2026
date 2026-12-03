@@ -2,7 +2,11 @@
 
 Automatic colorization of 19th-century portrait photographs (daguerreotypes, tintypes, cartes de visite) using a Pix2Pix-style conditional GAN in CIELAB space, trained on modern photos that are degraded to look like antique photographs.
 
-> **Status:** Complete. The report is in [`report/`](report/), figures in [`figures/`](figures/), and every experiment in [`experiments.csv`](experiments.csv).
+> **Status:** Complete.
+> - **Paper (final report):** [`report/Group3_Colorizing_1800s_Portraits.pdf`](report/Group3_Colorizing_1800s_Portraits.pdf), with section drafts in [`report/`](report/)
+> - **Poster:** [`poster.pdf`](poster.pdf)
+> - **Trained weights:** [GitHub release `weights-v1`](https://github.com/sai-porumamilla/Deep_Learning_Project_2026/releases/tag/weights-v1) (see [Model Weights](#model-weights))
+> - **Results:** every experiment in [`experiments.csv`](experiments.csv), figures in [`figures/`](figures/)
 
 ---
 
@@ -14,6 +18,7 @@ Automatic colorization of 19th-century portrait photographs (daguerreotypes, tin
 - [Data Pipeline](#data-pipeline)
 - [Training](#training)
 - [Inference](#inference)
+- [Model Weights](#model-weights)
 - [Evaluation](#evaluation)
 - [Datasets](#datasets)
 - [Repository Structure](#repository-structure)
@@ -201,6 +206,26 @@ Full-resolution colorization from a small model:
 4. Combine the full-resolution L with the upsampled ab and convert to RGB.
 
 Color carries much less detail than lightness, so this produces sharp results.
+
+---
+
+## Model Weights
+
+The trained generators are attached to the [`weights-v1` release](https://github.com/sai-porumamilla/Deep_Learning_Project_2026/releases/tag/weights-v1). They are not in git because of their size.
+
+| File | Model | Params | FID (val / test) |
+|---|---|---|---|
+| `final.zip` | **Final model**: ResNet-34 U-Net + L1 warm-up + perceptual loss, 30 epochs | 24.1M | 24.68 / 24.39 |
+| `fusion.zip` | Same plus global fusion, 20 epochs | 24.7M | 25.06 / 25.31 |
+
+Each zip contains `<name>/G_final.pt` and `<name>/args.json`. Keep the two files together, because the scripts read `args.json` to rebuild the network.
+
+```bash
+gh release download weights-v1 -p final.zip   # or download it from the release page
+unzip final.zip -d runs/
+python infer.py --ckpt runs/final/G_final.pt --input datasets/real/full/ --out colorized/
+python eval.py  --ckpt runs/final/G_final.pt --data datasets/ffhq256 --split test
+```
 
 ---
 
