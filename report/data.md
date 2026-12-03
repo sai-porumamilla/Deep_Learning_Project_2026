@@ -1,4 +1,4 @@
-# Data (A11)
+# Data
 
 No color versions of 1800s portraits exist, so we cannot train on real pairs. Instead we train on modern color photographs, make each one look like an antique plate, and teach the model to recover the original colors. For evaluation we use a held-out set of these synthetic pairs, where metrics can be computed, together with real 19th-century portraits, which can only be judged by eye.
 
@@ -59,4 +59,4 @@ To compare experiments by eye, every model is run on the same 10 images (`sample
 
 ## COCO (two-stage experiment only)
 
-For the two-stage experiment (B10) we use 18,000 images from COCO `test2017` (Lin et al., 2014), chosen for color (`data/prepare_coco.py`). Each image is center-cropped to a square and resized to 256×256. An image is kept only if its Hasler–Süsstrunk colorfulness is at least 20, which drops grayscale and nearly gray photos. A further 200 images are held out for training-time sample grids.
+For the two-stage experiment we use 18,000 images from COCO `test2017` (Lin et al., 2014), chosen for color (`data/prepare_coco.py`). Each image is center-cropped to a square and resized to 256×256. An image is kept only if its Hasler–Süsstrunk colorfulness is at least 20, which drops grayscale and nearly gray photos. A further 200 images are held out for training-time sample grids.
