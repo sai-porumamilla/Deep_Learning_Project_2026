@@ -341,16 +341,16 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 **Phase 3: Model upgrades** (one at a time; each is a new experiment and ablation row)
 
-- [ ] **B5.** Pretrained ResNet-34 encoder (`smp.Unet`)
-- [ ] **B6.** L1 warm-up before GAN training
-- [ ] **B7.** VGG perceptual loss
-- [ ] **B8.** Global fusion layer at the bottleneck (custom forward pass)
-- [ ] **B9.** Colorfulness loss; tune weight on the fixed sample set
-- [ ] **B10. (Optional)** Two-stage training: colorful COCO, then FFHQ
+- [x] **B5.** Pretrained ResNet-34 encoder (`smp.Unet`)
+- [x] **B6.** L1 warm-up before GAN training
+- [x] **B7.** VGG perceptual loss
+- [x] **B8.** Global fusion layer at the bottleneck (custom forward pass)
+- [x] **B9.** Colorfulness loss; tune weight on the fixed sample set
+- [x] **B10. (Optional)** Two-stage training: colorful COCO, then FFHQ
 
 **Phase 4: Final model**
 
-- [ ] **B11. Final run.** Train the best config for longer; hand the checkpoint to A.
+- [x] **B11. Final run.** Train the best config for longer; hand the checkpoint to A.
 - [ ] **B12. Writing.** Method section of the report (architecture, losses, training details).
 
 ### Dependencies

@@ -33,7 +33,8 @@ from torch.utils.data import DataLoader, Dataset
 
 from data.dataset import PortraitDataset, lab_to_rgb
 from data.degrade import degrade
-from models.generator import UNetGenerator
+from losses.colorfulness import colorfulness
+from models.generator import build_generator
 
 
 class EvalSet(Dataset):
@@ -50,15 +51,6 @@ class EvalSet(Dataset):
     def __getitem__(self, i):
         c = self.clean[i]
         return {"L_in": self.old[i]["L"], "L": c["L"], "ab": c["ab"]}
-
-
-def colorfulness(rgb):
-    """Hasler & Suesstrunk colorfulness per image. rgb [B, 3, H, W] in [0, 1] -> [B], 0-255 scale."""
-    r, g, b = (rgb * 255).unbind(1)
-    rg, yb = r - g, 0.5 * (r + g) - b
-    std = (rg.flatten(1).std(1) ** 2 + yb.flatten(1).std(1) ** 2).sqrt()
-    mean = (rg.flatten(1).mean(1) ** 2 + yb.flatten(1).mean(1) ** 2).sqrt()
-    return std + 0.3 * mean
 
 
 def psnr(x, y):
@@ -81,8 +73,7 @@ def load_generator(ckpt, device):
     else:  # G_final.pt: bare state_dict, args.json sits next to it
         args_file = path.parent / "args.json"
         args, weights = (json.loads(args_file.read_text()) if args_file.exists() else {}), state
-    # ponytail: Pix2Pix U-Net only; when B5+ add other generators, pick the class from args here
-    G = UNetGenerator().to(device)
+    G = build_generator(args, pretrained=False).to(device)
     G.load_state_dict(weights)
     G.eval()
     return lambda L, b: G(L), args.get("name", path.parent.name), args
