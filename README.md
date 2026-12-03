@@ -321,7 +321,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 **Phase 4: Results**
 
-- [ ] **A9. Figures and tables.** Ablation table from the experiment log; qualitative grid (original / blur baseline / ours / external).
+- [x] **A9. Figures and tables.** Ablation table from the experiment log; qualitative grid (original / blur baseline / ours / external).
 - [ ] **A10. User study (optional).** ~10 people rate which colorization looks more natural.
 - [ ] **A11. Writing.** Data, evaluation, and limitations sections of the report.
 
