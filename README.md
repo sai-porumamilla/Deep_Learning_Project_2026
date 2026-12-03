@@ -386,4 +386,4 @@ Until A2 is ready, B can develop with any folder of color photos and a temporary
 - X. Luo et al. *Time-Travel Rephotography.* SIGGRAPH Asia 2021. Antique film simulation (blue-sensitive, orthochromatic, panchromatic).
 - Z. Wan et al. *Bringing Old Photos Back to Life.* CVPR 2020. Old photo restoration and degradation modeling.
 - X. Jin et al. *Focusing on Persons: Colorizing Old Images Learning from Modern Historical Movies (HistoryNet).* ACM MM 2021. MHMD dataset.
-- *Creatives and AI collaborating: how a trained pix2pix model can help with colorization.* Towards Data Science, 2021. Pix2pix on Smithsonian portraits (our `baseline_blur`).
+- T. Tang. *Creatives and AI collaborating: how a trained pix2pix model can help with colorization.* Towards Data Science, 2021. Pix2pix on Smithsonian portraits (our `baseline_blur`).

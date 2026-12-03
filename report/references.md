@@ -24,7 +24,7 @@
 
 ## Other sources
 
-- *Creatives and AI collaborating: how a trained pix2pix model can help with colorization.* Towards Data Science, 2021. https://towardsdatascience.com/reimagining-history-in-color-with-pix2pix-as-an-assistant-23d6e4a64e75/
+- T. Tang. *Creatives and AI collaborating: how a trained pix2pix model can help with colorization.* Towards Data Science, 2021. https://towardsdatascience.com/reimagining-history-in-color-with-pix2pix-as-an-assistant-23d6e4a64e75/
 - Library of Congress, Prints & Photographs Division. *Daguerreotypes* collection. https://www.loc.gov/collections/daguerreotypes/
 - FFHQ at 256×256, `merkol/ffhq-256` on Hugging Face (a resized copy of the FFHQ dataset, https://github.com/NVlabs/ffhq-dataset).
 - COCO dataset, `test2017` images. https://cocodataset.org/
