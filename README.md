@@ -323,7 +323,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 
 - [x] **A9. Figures and tables.** Ablation table from the experiment log; qualitative grid (original / blur baseline / ours / external).
 - [ ] **A10. User study (optional).** ~10 people rate which colorization looks more natural.
-- [ ] **A11. Writing.** Data, evaluation, and limitations sections of the report.
+- [x] **A11. Writing.** Data, evaluation, and limitations sections of the report.
 
 ### Person B: Model and training
 
@@ -351,7 +351,7 @@ Agreed interface between data and model code. **Do not change without telling ea
 **Phase 4: Final model**
 
 - [x] **B11. Final run.** Train the best config for longer; hand the checkpoint to A.
-- [ ] **B12. Writing.** Method section of the report (architecture, losses, training details).
+- [x] **B12. Writing.** Method section of the report (architecture, losses, training details).
 
 ### Dependencies
 
@@ -365,8 +365,8 @@ Until A2 is ready, B can develop with any folder of color photos and a temporary
 
 ### Both
 
-- [ ] Introduction and conclusion
-- [ ] Review each other's sections
+- [x] Introduction and conclusion
+- [x] Review each other's sections
 - [ ] Final presentation
 
 ---
