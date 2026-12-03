@@ -4,7 +4,7 @@ No color versions of 1800s portraits exist, so we cannot train on real pairs. In
 
 ## Training faces: FFHQ
 
-We use the first 20,000 images of FFHQ at 256×256 (the `merkol/ffhq-256` release on Hugging Face). A fixed random seed shuffles them into 18,000 training, 1,000 validation and 1,000 test images (`data/prepare_ffhq.py`). The split is deterministic, so every machine and every experiment uses the same images. FFHQ is varied in age, pose and lighting, but it is a modern dataset: modern clothing, makeup and hairstyles, and a skin-tone distribution skewed toward lighter skin. We come back to both points under Limitations.
+We use the first 20,000 images of FFHQ (Karras et al., 2019) at 256×256 (the `merkol/ffhq-256` release on Hugging Face). A fixed random seed shuffles them into 18,000 training, 1,000 validation and 1,000 test images (`data/prepare_ffhq.py`). The split is deterministic, so every machine and every experiment uses the same images. FFHQ is varied in age, pose and lighting, but it is a modern dataset: modern clothing, makeup and hairstyles, and a skin-tone distribution skewed toward lighter skin. We come back to both points under Limitations.
 
 ## Simulating an 1800s plate
 
@@ -59,4 +59,4 @@ To compare experiments by eye, every model is run on the same 10 images (`sample
 
 ## COCO (two-stage experiment only)
 
-For the two-stage experiment (B10) we use 18,000 images from COCO `test2017`, chosen for color (`data/prepare_coco.py`). Each image is center-cropped to a square and resized to 256×256. An image is kept only if its Hasler–Süsstrunk colorfulness is at least 20, which drops grayscale and nearly gray photos. A further 200 images are held out for training-time sample grids.
+For the two-stage experiment (B10) we use 18,000 images from COCO `test2017` (Lin et al., 2014), chosen for color (`data/prepare_coco.py`). Each image is center-cropped to a square and resized to 256×256. An image is kept only if its Hasler–Süsstrunk colorfulness is at least 20, which drops grayscale and nearly gray photos. A further 200 images are held out for training-time sample grids.
