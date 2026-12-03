@@ -2,7 +2,7 @@
 
 Automatic colorization of 19th-century portrait photographs (daguerreotypes, tintypes, cartes de visite) using a Pix2Pix-style conditional GAN in CIELAB space, trained on modern photos that are degraded to look like antique photographs.
 
-> **Status:** In development. See [Tasks](#tasks) for progress.
+> **Status:** Complete. The report is in [`report/`](report/), figures in [`figures/`](figures/), and every experiment in [`experiments.csv`](experiments.csv).
 
 ---
 

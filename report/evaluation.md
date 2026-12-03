@@ -52,6 +52,21 @@ What the table shows:
 
 All numbers come from one training run per configuration, without confidence intervals. Differences under about 0.5 FID should be read as ties.
 
+### Held-out test split
+
+The final model was chosen by its FID on the validation faces above, so its validation score could be optimistic. We therefore re-scored the two strongest models on the 1,000 test faces, which were not used for any decision, under the same protocol:
+
+| Model | Split | FID ↓ | CF | ΔCF ↓ | PSNR ↑ |
+|---|---|---|---|---|---|
+| final | val | 24.68 | 45.36 | 3.35 | 23.61 |
+| final | **test** | **24.39** | 45.83 | **2.62** | **23.51** |
+| fusion | val | 25.06 | 43.34 | 5.37 | 23.42 |
+| fusion | **test** | 25.31 | 43.02 | 5.43 | 23.36 |
+
+Real test faces have CF 48.45 (48.72 on val). The test scores were computed on a CPU and the validation scores on a GPU. Re-scoring fusion on validation with the CPU gives FID 25.02 against 25.06, so the two sets of numbers are comparable.
+
+On the test split, final beats fusion on every metric. The FID gap widens from 0.38 to 0.93, which is beyond what we treat as a tie. The final model's test FID is even slightly lower than its validation FID, so selecting it on validation did not inflate its score. The other rows of the table were not re-scored.
+
 ## Real daguerreotypes
 
 `figures/fixed_set.jpg` and `figures/fixed_set_compact.jpg` show every model on the fixed sample set. `figures/real_plates.jpg` shows five full-resolution plates. Several patterns are consistent across plates:
